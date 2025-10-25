@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Adventure Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 AI-Powered Adventure Quest</h1>
+            <p class="subtitle">Where the game adapts to YOU!</p>
+        </header>
+
+        <div id="game-container">
+            <!-- Start Screen -->
+            <div id="start-screen" class="screen active">
+                <div class="path-options">
+                    <div class="path-card" onclick="selectPath(1)">
+                        <h3>🏔️ Mountain of Riddles</h3>
+                        <p>Where logic meets laughter</p>
+                    </div>
+                    <div class="path-card" onclick="selectPath(2)">
+                        <h3>🌊 Ocean of Secrets</h3>
+                        <p>Dive into personalized puzzles</p>
+                    </div>
+                    <div class="path-card" onclick="selectPath(3)">
+                        <h3>🌀 Labyrinth of Mirrors</h3>
+                        <p>Face your own mind's reflections</p>
+                    </div>
+                </div>
+                <button id="start-btn" onclick="startGame()" disabled>Begin Adventure!</button>
+            </div>
+
+            <!-- Game Screen -->
+            <div id="game-screen" class="screen">
+                <div class="game-header">
+                    <div class="stats">
+                        <span>Level: <span id="level">1</span></span>
+                        <span>Score: <span id="score">0</span></span>
+                    </div>
+                </div>
+                
+                <div id="game-content">
+                    <div id="challenge-display"></div>
+                    <div id="answer-section">
+                        <input type="text" id="player-answer" placeholder="Your answer...">
+                        <button onclick="submitAnswer()">Submit</button>
+                    </div>
+                    <div id="response-message"></div>
+                </div>
+                
+                <button onclick="restartGame()" class="restart-btn">Start New Game</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
